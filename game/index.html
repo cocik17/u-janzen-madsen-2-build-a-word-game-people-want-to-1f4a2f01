@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homophone Heist — a word detective game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><span class="lens" aria-hidden="true"></span>HOMOPHONE HEIST</div>
+    <div class="hud" id="hud" hidden>
+      <span id="hud-round">ROUND 1/10</span>
+      <span id="hud-score">SCORE 0</span>
+      <span id="hud-streak">STREAK ×0</span>
+      <span id="hud-lives" class="lives">♥♥♥</span>
+    </div>
+  </header>
+
+  <div id="timer-wrap" class="timer-wrap" hidden>
+    <div class="timer-track"><div id="timer-bar" class="timer-bar"></div></div>
+    <span id="timer-text" class="timer-text">20s</span>
+  </div>
+
+  <main>
+    <!-- Title / how-to-play -->
+    <section id="screen-start" class="screen">
+      <p class="eyebrow">A WORD DETECTIVE GAME</p>
+      <h1 class="title">HOMOPHONE<br>HEIST</h1>
+      <p class="tagline">Three words. One sound. Only one is right.</p>
+
+      <div class="case-art" aria-hidden="true">
+        <span class="mini-card">pair</span>
+        <span class="mini-card">pear</span>
+        <span class="mini-card">pare</span>
+        <span class="lens big"></span>
+      </div>
+      <p class="art-caption">They all sound the same. Only one means what the clue says.</p>
+
+      <div class="rules">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li><strong>Read the clue.</strong> It gives you the meaning — not the sound.</li>
+          <li><strong>Three spellings sound exactly alike.</strong> Only one matches the meaning. The other two are impostors.</li>
+          <li><strong>Pick the right spelling</strong> before the clock runs out. A wrong pick lets an impostor escape — you lose a life.</li>
+          <li><strong>10 rounds, 3 lives.</strong> Boss rounds 5 &amp; 10 give you only 12 seconds but double points. Streaks multiply your score: ×2 at 2 in a row, ×3 at 4.</li>
+        </ol>
+      </div>
+
+      <div class="controls-box">
+        <span><b>CLICK</b> a card or press <b>1 / 2 / 3</b> to pick</span>
+        <span><b>ENTER</b> start / continue</span>
+        <span><b>R</b> restart</span>
+        <span><b>M</b> mute</span>
+      </div>
+
+      <button id="start-btn" class="big-btn" type="button">▶&nbsp; START THE CASE</button>
+    </section>
+
+    <!-- Play -->
+    <section id="screen-play" class="screen" hidden>
+      <p id="boss-badge" class="boss-badge" hidden></p>
+      <p class="clue-label">THE CLUE — WHICH SPELLING MEANS:</p>
+      <p id="clue" class="clue">“…”</p>
+      <div id="options" class="options"></div>
+      <div id="feedback" class="feedback" hidden>
+        <p id="feedback-title" class="feedback-title"></p>
+        <p id="feedback-line" class="feedback-line"></p>
+        <p id="feedback-points" class="feedback-points"></p>
+      </div>
+      <button id="continue-btn" class="big-btn small" type="button" hidden>CONTINUE →</button>
+    </section>
+
+    <!-- End -->
+    <section id="screen-end" class="screen" hidden>
+      <p class="eyebrow">THE CASE FILE</p>
+      <h1 id="end-title" class="title end">CASE CLOSED</h1>
+      <p id="end-subtitle" class="tagline"></p>
+      <div class="stats">
+        <div class="stat"><span class="stat-num" id="end-score">0</span><span class="stat-label">FINAL SCORE</span></div>
+        <div class="stat"><span class="stat-num" id="end-best">0</span><span class="stat-label">BEST STREAK</span></div>
+        <div class="stat"><span class="stat-num" id="end-caught">0/10</span><span class="stat-label">WORDS CAUGHT</span></div>
+      </div>
+      <p id="end-message" class="end-message"></p>
+      <button id="again-btn" class="big-btn" type="button">↻&nbsp; PLAY AGAIN</button>
+      <button id="title-btn" class="ghost-btn" type="button">BACK TO TITLE</button>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>CLICK or press <b>1 / 2 / 3</b> to pick &nbsp;•&nbsp; <b>ENTER</b> continue &nbsp;•&nbsp; <b>R</b> restart</span>
+    <button id="mute-btn" class="mute-btn" type="button">SOUND: ON (M)</button>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
